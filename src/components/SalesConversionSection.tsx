@@ -94,6 +94,7 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
   const [addonFreshFlorals, setAddonFreshFlorals] = useState<boolean>(true);
   const [addonPrintedMenus, setAddonPrintedMenus] = useState<boolean>(true);
   const [addonThreeTierCake, setAddonThreeTierCake] = useState<boolean>(false);
+  const [addonRoomSurprise, setAddonRoomSurprise] = useState<boolean>(false);
 
   const [cakeTierId, setCakeTierId] = useState<string>(CAKE_TIER_OPTIONS[2].id);
   const [cakeFlavourId, setCakeFlavourId] = useState<string>(CAKE_FLAVOURS[1].id);
@@ -124,7 +125,8 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
       (corridor === 'osogbo' ? 45000 : 0) +
       (addonFreshFlorals ? 85000 : 0) +
       (addonPrintedMenus ? 45000 : 0) +
-      (addonThreeTierCake ? studioConfig.pricingOverrides.tier3CakeNaira : 0);
+      (addonThreeTierCake ? studioConfig.pricingOverrides.tier3CakeNaira : 0) +
+      (addonRoomSurprise ? 75000 : 0);
 
     const savings = Math.round(rawTotal * (selectedTier.bundleDiscountPct / 100));
     const finalTotal = rawTotal - savings;
@@ -138,6 +140,7 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
     addonFreshFlorals,
     addonPrintedMenus,
     addonThreeTierCake,
+    addonRoomSurprise,
     studioConfig.pricingOverrides.tier3CakeNaira,
   ]);
 
@@ -404,11 +407,11 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                   <p className="text-xs font-semibold text-[#141210]">
                     04. Optional Styling &amp; Patisserie Upgrades
                   </p>
-                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => setAddonFreshFlorals((v) => !v)}
-                      className={`flex min-h-[44px] items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
+                      className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
                         addonFreshFlorals
                           ? 'border-[#141210] bg-[#F9F8F5] font-semibold text-[#141210]'
                           : 'border-[#141210]/12 text-[#575048] hover:border-[#7D5D28]'
@@ -422,7 +425,7 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setAddonPrintedMenus((v) => !v)}
-                      className={`flex min-h-[44px] items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
+                      className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
                         addonPrintedMenus
                           ? 'border-[#141210] bg-[#F9F8F5] font-semibold text-[#141210]'
                           : 'border-[#141210]/12 text-[#575048] hover:border-[#7D5D28]'
@@ -436,7 +439,7 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setAddonThreeTierCake((v) => !v)}
-                      className={`flex min-h-[44px] items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
+                      className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
                         addonThreeTierCake
                           ? 'border-[#141210] bg-[#F9F8F5] font-semibold text-[#141210]'
                           : 'border-[#141210]/12 text-[#575048] hover:border-[#7D5D28]'
@@ -445,6 +448,20 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                       <span>Add 3-Tier Cake</span>
                       <span className="font-mono text-[11px] text-[#7D5D28] tabular-nums">
                         +{formatDisplayMoney(studioConfig.pricingOverrides.tier3CakeNaira, currency)}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAddonRoomSurprise((v) => !v)}
+                      className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-150 ${
+                        addonRoomSurprise
+                          ? 'border-[#141210] bg-[#F9F8F5] font-semibold text-[#141210]'
+                          : 'border-[#141210]/12 text-[#575048] hover:border-[#7D5D28]'
+                      }`}
+                    >
+                      <span>Hotel Room Surprise</span>
+                      <span className="font-mono text-[11px] text-[#7D5D28] tabular-nums">
+                        +{formatDisplayMoney(75000, currency)}
                       </span>
                     </button>
                   </div>
@@ -508,6 +525,9 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                         ...(addonThreeTierCake
                           ? ['Multi-Tier Bridal & Traditional Engagement Cakes']
                           : []),
+                        ...(addonRoomSurprise
+                          ? ['Surprise Hotel Room & Milestone Balloon Styling']
+                          : []),
                       ],
                       guestCount,
                       estimatedBudgetNaira: estimatorMetrics.finalTotal,
@@ -524,6 +544,7 @@ export const SalesConversionSection: React.FC<SalesConversionSectionProps> = ({
                           addonFreshFlorals && 'Fresh Orchid Florals',
                           addonPrintedMenus && 'Printed Table Menus',
                           addonThreeTierCake && '3-Tier Cake',
+                          addonRoomSurprise && 'Hotel Room Surprise',
                         ]
                           .filter(Boolean)
                           .join(', ') || 'Standard'

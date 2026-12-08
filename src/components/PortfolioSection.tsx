@@ -54,14 +54,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       ? allWorks
       : allWorks.filter((item) => item.category === activeFilter);
 
-  const activeReelItem = PORTFOLIO_WORKS[reelIndex];
+  const reelChapters = PORTFOLIO_WORKS;
+  const activeReelItem = reelChapters[reelIndex] ?? reelChapters[0];
 
   useEffect(() => {
     if (!isPlaying) return;
     const interval = window.setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
-          setReelIndex((idx) => (idx + 1) % PORTFOLIO_WORKS.length);
+          setReelIndex((idx) => (idx + 1) % reelChapters.length);
           return 0;
         }
         return prev + 2;
@@ -69,7 +70,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
     }, 120);
 
     return () => window.clearInterval(interval);
-  }, [isPlaying]);
+  }, [isPlaying, reelChapters.length]);
 
   const handleSelectChapter = (idx: number) => {
     setReelIndex(idx);
@@ -265,8 +266,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   </span>
                   <span className="font-mono tabular-nums text-[#F9F8F5]/80">
                     {String(reelIndex + 1).padStart(2, '0')} /{' '}
-                    {String(PORTFOLIO_WORKS.length).padStart(2, '0')} ·{' '}
-                    {activeReelItem.reelDuration}
+                    {String(reelChapters.length).padStart(2, '0')} · {activeReelItem.reelDuration}
                   </span>
                 </div>
 
@@ -289,7 +289,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         type="button"
                         onClick={() =>
                           handleSelectChapter(
-                            (reelIndex - 1 + PORTFOLIO_WORKS.length) % PORTFOLIO_WORKS.length
+                            (reelIndex - 1 + reelChapters.length) % reelChapters.length
                           )
                         }
                         aria-label="Previous reel chapter"
@@ -316,9 +316,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          handleSelectChapter((reelIndex + 1) % PORTFOLIO_WORKS.length)
-                        }
+                        onClick={() => handleSelectChapter((reelIndex + 1) % reelChapters.length)}
                         aria-label="Next reel chapter"
                         className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#F9F8F5]/20 text-[#F9F8F5] transition-colors hover:bg-[#F9F8F5]/10"
                       >
@@ -344,7 +342,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   Reel Chapters
                 </p>
                 <div className="mt-4 divide-y divide-[#F9F8F5]/10">
-                  {PORTFOLIO_WORKS.map((item, idx) => {
+                  {reelChapters.map((item, idx) => {
                     const active = idx === reelIndex;
                     return (
                       <button

@@ -48,8 +48,10 @@ interface EnquiryLedgerSectionProps {
 const EVENT_TYPES = [
   'Wedding Reception',
   'Traditional Engagement',
+  'Surprise Hotel Room & Milestone Balloon Styling',
+  'Outdoor / Terrace Circular Arch Ceremony',
   'Birthday / Milestone Celebration',
-  'Corporate / Private Dinner',
+  'Corporate / Banquet Buffet Service',
   'Interior Room Styling',
   'Bespoke Cake Order Only',
 ];

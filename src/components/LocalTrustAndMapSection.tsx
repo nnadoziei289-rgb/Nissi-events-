@@ -255,7 +255,7 @@ export const LocalTrustAndMapSection: React.FC<LocalTrustAndMapSectionProps> = (
       subtitle: 'Plain hall stage → Sculpted floral arch, drapery & warm amber uplighting',
     },
   ];
-  const activeScene = transformScenes[sceneIndex];
+  const activeScene = transformScenes[sceneIndex] ?? transformScenes[0];
 
   const updateSliderFromPointer = (clientX: number) => {
     const rect = compareRef.current?.getBoundingClientRect();
